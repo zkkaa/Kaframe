@@ -1,0 +1,32 @@
+.cam-order{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.cam-order .chip[aria-pressed=true]{background:var(--butter)}
+.duo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;width:min(100%,760px);margin:1.2rem auto}
+.duo-grid .lt-svg{height:110px}
+.duo-grid small{font:700 .9rem Nunito,sans-serif;opacity:.7}
+.love-thumb{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%;max-width:146px;height:110px;align-self:center}
+.love-thumb i{background:#FFD9C7;border:1.5px solid var(--line)}
+.love-thumb svg{position:absolute;inset:0;width:100%;height:100%}
+/* kamera: bingkai kamera digeser ke setengah yang aktif */
+.live{position:absolute;inset:0}
+.live.l{transform:translateX(-25%);clip-path:inset(0 25%)}
+.live.r{transform:translateX(25%);clip-path:inset(0 25%)}
+.half{position:absolute;top:0;bottom:0;width:50%;display:grid;place-items:center;overflow:hidden;font:700 1.2rem Gaegu,cursive;text-align:center;background:#FDE4D8}
+.half.l{left:0}.half.r{right:0}
+.half img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.guide{position:absolute;top:0;width:50%;height:100%;pointer-events:none}
+.guide.l{left:0}.guide.r{left:50%}
+.seam{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #fff;pointer-events:none}
+.side-tag{position:absolute;top:.5rem;background:var(--butter);border:2px solid var(--line);border-radius:999px;padding:0 .7rem;font:700 1.1rem Gaegu,cursive}
+.side-tag.l{left:.5rem}.side-tag.r{right:.5rem}
+.prompt{font:700 1.5rem Gaegu,cursive;text-align:center}
+.handoff{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1rem;text-align:center;background:rgba(251,241,230,.92)}
+.pairs{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.pairs li{display:grid;grid-template-columns:1fr 1fr;width:64px;aspect-ratio:4/3;overflow:hidden;border:2px solid var(--line);background:var(--card)}
+.pairs li span{display:grid;place-items:center;min-height:0;overflow:hidden;font:700 .9rem Gaegu,cursive}
+.pairs li span.on{background:var(--butter);box-shadow:inset 0 0 0 2px var(--coral)}
+.pairs img{width:100%;height:100%;object-fit:cover}
+.pairs.love{position:relative;display:grid;grid-template-columns:repeat(3,64px);gap:0}
+.pairs.love svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rv-pair{display:grid;grid-template-columns:1fr 1fr}
+.rv-pair img{min-width:0;min-height:0}
+.rv-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem}

@@ -1,0 +1,81 @@
+/* Halaman multi-halaman (S1). Token mengikuti global.css. */
+.page{padding:1.2rem 0 2rem;display:grid;gap:1.1rem;justify-items:center;text-align:center}
+.pg-h{font:800 clamp(2rem,4vw,2.8rem)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:.4rem 0 0}
+.page .lead{margin:0 auto}
+.page .chip{text-decoration:none}
+.stub-ask{width:120px;aspect-ratio:245/365}
+
+/* Navbar: desktop = satu baris; HP = tombol hamburger + sidebar */
+header{position:relative}
+.brand{color:var(--ink);text-decoration:none}
+.nav a:focus-visible{outline:3px solid #7FA9D6;outline-offset:3px}
+.hdr-cta{display:flex;align-items:center;gap:.5rem}
+.hdr-chips{display:flex;align-items:center;gap:.6rem}
+.burger{width:44px;height:44px;padding:0;display:grid;place-content:center;gap:5px;border:2px solid var(--line);border-radius:50%;background:var(--card);cursor:pointer;transition:background .2s,transform .15s}
+.burger:active{transform:scale(.94)}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink)}
+.burger:focus-visible,.menu-x:focus-visible{outline:3px solid #7FA9D6;outline-offset:3px}
+.menu-top,.scrim{display:none}
+@media(min-width:900px){
+  header{justify-content:flex-start}
+  .menu{display:contents}
+  .nav{margin-inline:auto}
+  .burger{display:none}
+}
+@media(max-width:899px){
+  .scrim{display:block;position:fixed;inset:0;z-index:70;background:rgba(251,241,230,.42);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:kf-fade .25s ease both}
+  .menu{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(82vw,320px);display:flex;flex-direction:column;gap:1rem;padding:1rem 1.2rem;background:var(--card);border-left:2px solid var(--line);border-radius:22px 0 0 22px;box-shadow:-12px 0 30px rgba(74,59,59,.16);transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.3,.7,.3,1),visibility 0s .32s;overflow-y:auto}
+  .menu.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
+  .menu-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:.6rem;border-bottom:1.5px dashed rgba(74,59,59,.4)}
+  .menu-h{font:700 1.6rem Gaegu,cursive}
+  .menu-x{width:44px;height:44px;border:2px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .nav{flex-direction:column;gap:.3rem}
+  .nav a{padding:.6rem 1rem;font-size:1.5rem}
+  .hdr-chips{padding-top:.8rem;border-top:1.5px dashed rgba(74,59,59,.4)}
+  .menu.open .nav a,.menu.open .hdr-chips{animation:kf-rise .4s cubic-bezier(.3,.7,.3,1) both}
+  .menu.open .nav a:nth-child(2){animation-delay:.05s}
+  .menu.open .nav a:nth-child(3){animation-delay:.1s}
+  .menu.open .hdr-chips{animation-delay:.15s}
+}
+@media(max-width:380px){.brand{font-size:1.7rem}.brand svg{width:32px;height:28px}}
+
+/* Pilih jumlah */
+.cnts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;width:min(100%,780px)}
+.cnt{width:100%;display:grid;gap:.35rem;justify-items:center;padding:1rem .6rem;background:var(--card);color:var(--ink);border:0;cursor:pointer;font:700 1.1rem Gaegu,cursive;transition:transform .15s}
+.cnt:hover{transform:translateY(-2px) rotate(-1deg)}
+.cnt:active{transform:translateY(1px)}
+.cnt:focus-visible{outline:3px solid #7FA9D6;outline-offset:3px}
+.cnt b{font-size:2.6rem;line-height:1}
+.cnt small{font:700 .95rem Nunito,sans-serif;opacity:.75}
+.cnt-dots{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:3px;width:60px}
+.cnt-dots i{aspect-ratio:4/3;background:var(--blush);border:1.5px solid var(--line);border-radius:2px}
+
+/* Review */
+.rv{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:1rem;width:min(100%,640px)}
+.rv li{display:grid;gap:.5rem;justify-items:center}
+.rv-ph{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.rv-ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.rv-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+@media(max-width:520px){.rv{--c:2!important}}
+
+/* Beranda: teaser Foto Berdua */
+.tog{flex-wrap:wrap}
+.tog .lead{margin:0}
+
+/* Animasi halaman (transform/opacity saja; reduced-motion dimatikan di global.css) */
+@keyframes kf-rise{from{opacity:0;transform:translateY(12px) scale(.94)}}
+@keyframes kf-drop{from{opacity:0;transform:translateY(-14px) rotate(var(--r,-3deg)) scale(.92)}}
+@keyframes kf-fade{from{opacity:0}}
+@keyframes kf-pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.page>*{animation:kf-fade .35s ease both}
+.cnts li{animation:kf-rise .45s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.rv li{animation:kf-drop .5s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+.rv li:nth-child(odd){--r:-3deg}
+.rv li:nth-child(even){--r:3deg}
+.cam-thumbs img{animation:kf-pop .4s cubic-bezier(.3,.7,.3,1)}
+.intro{animation:kf-fade .4s ease both}
+.intro>*{animation:kf-rise .5s cubic-bezier(.3,.7,.3,1) both}
+.intro>*:nth-child(2){animation-delay:.08s}
+.intro>*:nth-child(3){animation-delay:.16s}
+.intro>*:nth-child(4){animation-delay:.24s}
+.stub-ask{animation:kf-pop .6s cubic-bezier(.3,.7,.3,1) both}
